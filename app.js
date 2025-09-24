@@ -2,12 +2,18 @@ require('dotenv').config()
 const express=require('express')
 const dbconnection = require('./database/Inner')
 const Blogg=require('./model/userModel')
+const cors=require("cors")
 const app=express()
 app.use(express.json())
 
-  dbconnection()           
-app.get('/read',(req,res)=>{
+  dbconnection()  
+  app.use(cors()) 
+
+app.get('/read', async (req,res)=>{
+         const blogs= await Blogg.find();
+         console.log(blogs)
     res.status(200).json({
+        data:blogs,
         message:'it is get response'
     })
     
